@@ -30,6 +30,13 @@ The persistent disk requires a paid Render web service. Keep the service to one 
 
 **Before using real or private data:** the CSV import and reset API endpoints currently have no authentication, so anyone who can reach the site can change its data.
 
+## Deploy to Vercel (demo)
+1. Push this project to a GitHub repository.
+2. In Vercel, choose **Add New → Project**, import the repository, and deploy with the detected Python configuration.
+3. Vercel uses `api/index.py` as the Flask function and `vercel.json` to route requests to it.
+
+This demo stores SQLite data under `/tmp`. Vercel's serverless filesystem is temporary and may be different between function instances, so CSV imports and resets are not durable. Use a hosted database such as PostgreSQL before relying on saved data.
+
 ## CSV format
 ```
 date,followers,reach,views,engagement
