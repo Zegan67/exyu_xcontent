@@ -4,6 +4,7 @@ import io
 import os
 import random
 import sqlite3
+import tempfile
 from datetime import date, datetime, timedelta
 
 from flask import Flask, Response, g, jsonify, render_template, request
@@ -186,7 +187,14 @@ def create_app(db_path=None):
     app = Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_BYTES
     app.json.sort_keys = False
-    path = db_path or os.environ.get("DATABASE_PATH", DEFAULT_DB)
+    if db_path is not None:
+        path = db_path
+    elif os.environ.get("DATABASE_PATH"):
+        path = os.environ["DATABASE_PATH"]
+    elif os.environ.get("VERCEL"):
+        path = os.path.join(tempfile.gettempdir(), "exyu.db")
+    else:
+        path = DEFAULT_DB
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
 
     @app.before_request
