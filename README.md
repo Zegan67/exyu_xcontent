@@ -33,9 +33,9 @@ The persistent disk requires a paid Render web service. Keep the service to one 
 ## Deploy to Vercel (demo)
 1. Push this project to a GitHub repository.
 2. In Vercel, choose **Add New → Project**, import the repository, and deploy with the detected Python configuration.
-3. Vercel uses `api/index.py` as the Flask function and `vercel.json` to route requests to it.
+3. `vercel.json` routes all request paths to the Flask app in `app.py`.
 
-This demo stores SQLite data under `/tmp`. Vercel's serverless filesystem is temporary and may be different between function instances, so CSV imports and resets are not durable. Use a hosted database such as PostgreSQL before relying on saved data.
+This demo stores SQLite data under the temporary directory on Vercel. Its serverless filesystem may be different between function instances, so CSV imports and resets are not durable. Use a hosted database such as PostgreSQL before relying on saved data.
 
 ## CSV format
 ```
